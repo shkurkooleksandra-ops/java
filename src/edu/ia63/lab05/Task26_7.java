@@ -41,15 +41,8 @@ public class Task26_7 {
     static void main() {
         System.out.println(getWordsCount("Hello World"));
         System.out.println(getWordsCount("The user with the nickname koala757677 this month left 3 times more comments than the user with the nickname croco181dile181920 4 months ago"));
-    }
-
-    static boolean isWord(String word) {
-        for (char c : word.toCharArray()) {
-            if (!Character.isLetter(c)) {
-                return false;
-            }
-        }
-        return true;
+        System.out.println(getWordsCount(""));
+        System.out.println(getWordsCount("  Hello   World  "));
     }
 
 }
