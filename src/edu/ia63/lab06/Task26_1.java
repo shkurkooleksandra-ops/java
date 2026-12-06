@@ -39,11 +39,11 @@ public class Task26_1 {
 
         int totalStudents = 0;
 
-        Iterator<Faculty> facultyIterator =
+        Iterator facultyIterator =
                 institution.getFaculties().iterator();
 
         while (facultyIterator.hasNext()) {
-            Faculty faculty = facultyIterator.next();
+            Faculty faculty = (Faculty) facultyIterator.next();
             totalStudents += faculty.getStudentCount();
         }
 
