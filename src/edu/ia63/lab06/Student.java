@@ -42,8 +42,13 @@ public class Student {
     }
 
     public void setAverageGrade(Double averageGrade) {
-        if (averageGrade == null || averageGrade < 0) {
-            throw new IllegalArgumentException("Invalid average grade value: " + averageGrade);
+        if (averageGrade == null
+                || !Double.isFinite(averageGrade)
+                || averageGrade < 0
+                || averageGrade > 100) {
+            throw new IllegalArgumentException(
+                    "Invalid average grade value: " + averageGrade
+            );
         }
         this.averageGrade = averageGrade;
     }
