@@ -1,12 +1,13 @@
 package edu.ia63.lab07;
 
-import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.Iterator;
-import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 
 public class Task26 {
 
-    static void main(String[] args) {
+    public static void main(String[] args) {
 
         Faculty informatics = new Faculty("Факультет інформатики");
         Faculty mathematics = new Faculty("Математичний факультет");
@@ -25,7 +26,9 @@ public class Task26 {
                 new Student("Олена", "Мельник", "МТ-002", 87.0)
         );
 
-        List<Faculty> faculties = new ArrayList<>();
+        Set<Faculty> faculties = new TreeSet<>(
+                Comparator.comparing(Faculty::getName)
+        );
         faculties.add(informatics);
         faculties.add(mathematics);
 
@@ -35,7 +38,6 @@ public class Task26 {
         );
 
         System.out.println(institution.getName());
-
 
         int totalStudents = 0;
 
@@ -48,7 +50,6 @@ public class Task26 {
         }
 
         System.out.println("Усього студентів: " + totalStudents);
-
 
         Faculty maxStudentFaculty = null;
         int maxStudentCount = -1;
@@ -70,8 +71,7 @@ public class Task26 {
             );
         }
 
-
-        List<Student> coolStudents = new ArrayList<>();
+        Set<Student> coolStudents = new TreeSet<>();
 
         Iterator<Faculty> facultiesIter =
                 institution.getFaculties().iterator();

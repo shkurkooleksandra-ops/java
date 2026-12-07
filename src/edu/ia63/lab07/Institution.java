@@ -15,7 +15,7 @@ public class Institution {
 
     });
 
-    public Institution(String name, List<Faculty> faculties) {
+    public Institution(String name, Set<Faculty> faculties) {
         this.name = requireNonNull(name);
         this.faculties.addAll(requireNonNull(faculties));
     }
